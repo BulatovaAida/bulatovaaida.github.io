@@ -1,0 +1,387 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* №2: клетчатое поле и стрелки векторов */
+svg .g { stroke: var(--rule); stroke-width: 1; fill: none; }
+svg .ax { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+svg .ha { fill: var(--accent); }
+svg .hm { fill: var(--mark); }
+svg .hi { fill: var(--ink); }
+svg text.nm { font-style: normal; font-size: 12px; fill: var(--muted); }
+</style></head><body>
+<title>Векторы для задания №2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Unbounded:wght@500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+/* Single dark theme for every viewer. Layout: школьный конспект — оглавление слева (сверху на телефоне), параграфы с чертежами справа от текста; каждая формула на своей строке */
+:root {
+  --paper: #0D121B;
+  --sheet: #141B27;
+  --ink: #E3E8F1;
+  --muted: #9AA5B8;
+  --rule: #283245;
+  --accent: #84A9FF;
+  --mark: #FF7D8E;
+  --shade: rgba(132, 169, 255, 0.17);
+  --fbox: #17223A;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Literata", "PT Serif", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --math: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", math, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* ---------- header ---------- */
+.top {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-bottom: 1px solid var(--rule);
+  padding: 40px 20px 32px;
+}
+.top-inner { max-width: 1180px; margin: 0 auto; }
+.kicker {
+  font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); background: var(--sheet); display: inline-block; padding: 2px 6px;
+}
+h1 {
+  font-family: var(--display); font-weight: 700; font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.1; margin: 10px 0 14px; text-wrap: balance; letter-spacing: -0.01em;
+}
+h1 span { color: var(--accent); }
+.lead { max-width: 62ch; margin: 0; background: var(--sheet); padding: 4px 6px; color: var(--muted); }
+
+/* ---------- layout ---------- */
+.wrap {
+  max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px;
+  display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px;
+}
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; }
+.toc-title { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a {
+  display: grid; grid-template-columns: 30px 1fr; gap: 4px; text-decoration: none; color: var(--ink);
+  font-size: 15px; line-height: 1.35; padding: 5px 8px; border-radius: 6px;
+}
+.toc a span:first-child { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.toc a:hover { background: var(--fbox); }
+
+main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+section { scroll-margin-top: 16px; min-width: 0; }
+.eq, .areas, .acard, .tbl { min-width: 0; max-width: 100%; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
+.sec-num { font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--accent); white-space: nowrap; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 3vw, 27px); line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 19px; margin: 24px 0 8px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+ul.facts { margin: 0 0 12px; padding-left: 20px; max-width: 68ch; }
+ul.facts li { margin-bottom: 8px; }
+ul.facts li::marker { color: var(--accent); }
+
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.row > div { min-width: 0; }
+
+/* ---------- maths (MathML, rendered natively by the browser) ---------- */
+.x { font-family: var(--math); }
+.x math { font-family: var(--math); font-size: 1.12em; }
+.x .katex-error { font-family: var(--mono); font-size: .85em; }
+
+/* formula block: one formula per line, left-aligned, optional note to the right */
+.eq {
+  background: var(--fbox); border-radius: 8px; padding: 14px 18px; margin: 10px 0 16px; max-width: 68ch;
+  display: grid; gap: 14px; justify-items: start; overflow-x: auto; font-size: 19px;
+}
+.eq > .x { white-space: nowrap; }
+.eq .r { display: grid; gap: 2px; justify-items: start; }
+.eq .r > .x { white-space: nowrap; }
+.eq small { font-size: 14px; line-height: 1.4; color: var(--muted); font-family: var(--body); }
+.hl, .hl math { color: var(--mark); }
+
+.tag {
+  display: inline-block; font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; margin: 2px 4px 2px 0; white-space: nowrap;
+}
+.note { border-left: 3px solid var(--mark); padding: 6px 0 6px 14px; margin: 12px 0; max-width: 68ch; }
+.note b { color: var(--mark); }
+
+/* ---------- figures ---------- */
+figure.fig { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 12px; }
+figure.fig + figure.fig { margin-top: 14px; }
+figure.fig svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+svg .s { stroke: var(--ink); stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+svg .t { stroke: var(--ink); stroke-width: 1.1; fill: none; }
+svg .a { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+svg .m { stroke: var(--mark); stroke-width: 1.8; fill: none; }
+svg .d { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+svg .di { stroke: var(--ink); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+svg .fa { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+svg .fm { stroke: var(--mark); stroke-width: 1.2; fill: none; }
+svg .sh { fill: var(--shade); stroke: none; }
+svg .pt { fill: var(--ink); }
+svg text { fill: var(--ink); font-family: var(--body); font-style: italic; font-size: 15px; }
+svg text.ac { fill: var(--accent); font-size: 13px; }
+svg text.mk { fill: var(--mark); font-size: 13px; }
+svg text.up { font-style: normal; }
+
+/* ---------- tables ---------- */
+.tbl { overflow-x: auto; margin: 10px 0 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 16px; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-weight: 500; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--fbox); }
+td .x { white-space: nowrap; }
+table.trig th, table.trig td { text-align: center; white-space: nowrap; }
+table.trig td:first-child, table.trig th:first-child { text-align: left; }
+table.trig th:first-child { text-transform: none; font-family: var(--math); font-size: 17px; font-style: italic; }
+
+/* ---------- area cards ---------- */
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
+.acard { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px 6px; min-width: 0; }
+.acard h3 { margin: 0 0 4px; font-size: 17px; }
+.af { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--rule); overflow-x: auto; }
+.acard h3 + .af { border-top: none; padding-top: 6px; }
+.af .x { font-size: 19px; white-space: nowrap; }
+.af small { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card h3 { margin-top: 0; }
+
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 960px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row figure.fig { max-width: 420px; }
+}
+@media (max-width: 820px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  nav.toc { position: static; }
+  .toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2, .areas { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .top { padding: 28px 16px 24px; }
+  .wrap { padding-inline: 16px; }
+  .toc ol { grid-template-columns: minmax(0, 1fr); }
+  .eq { font-size: 17px; padding: 12px 14px; }
+}
+
+/* №2: клетчатое поле и стрелки векторов */
+svg .g { stroke: var(--rule); stroke-width: 1; fill: none; }
+svg .ax { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+svg .ha { fill: var(--accent); }
+svg .hm { fill: var(--mark); }
+svg .hi { fill: var(--ink); }
+svg text.nm { font-style: normal; font-size: 12px; fill: var(--muted); }
+</style>
+<header class="top">
+  <div class="top-inner">
+    <div class="kicker">ЕГЭ профиль · задание №2 · векторы</div>
+    <h1>Вся теория <span>для второго номера</span></h1>
+    <p class="lead">Координаты вектора, длина, сложение и умножение на число, скалярное произведение и косинус угла между векторами. Рядом с темами указаны номера из задачника Ширяевой, где они нужны.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Оглавление">
+    <div class="toc-title">Оглавление</div>
+    <ol>
+      <li><a href="#vlen"><span>§1</span><span>Действия над векторами. Длина вектора</span></a></li>
+      <li><a href="#vdot"><span>§2</span><span>Скалярное произведение</span></a></li>
+      <li><a href="#vcos"><span>§3</span><span>Косинус угла между векторами</span></a></li>
+      <li><a href="#answer"><span>§4</span><span>Ответ и типичные ошибки</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+<!-- §1 -->
+<section id="vlen">
+  <div class="sec-head"><span class="sec-num">§1</span><h2>Действия над векторами. Длина вектора</h2></div>
+  <div class="row">
+    <div>
+      <ul class="facts">
+        <li><b>Вектор</b> — направленный отрезок. Запись <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>6</mn><mo>;</mo><mn>−8</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span> значит: 6 по оси x и −8 по оси y.</li>
+        <li>Векторы <b>равны</b>, если у них одинаковые координаты. Вектор можно переносить параллельно — он не меняется.</li>
+        <li><b>Длина</b> вектора (модуль) — длина этого отрезка. Считается по теореме Пифагора.</li>
+      </ul>
+      <h3>Координаты по двум точкам</h3>
+      <div class="eq"><div class="r"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>B</mi></mrow></msub><mo>−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>A</mi></mrow></msub><mo>;</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>B</mi></mrow></msub><mo>−</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">)</mo></mstyle></mrow></math></span><small>из конца вычитаем начало</small></div></div>
+      <h3>Длина вектора</h3>
+      <div class="eq"><div class="r"><span class="x hl"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>=</mo><msqrt><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></msqrt></mstyle></mrow></math></span><small>для вектора a(x; y)</small></div></div>
+      <p><span class="tag">№ 1–2</span> Пример: <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>=</mo><msqrt><msup><mrow><mo stretchy="false">(</mo><mn>−5</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mn>12</mn></mrow><mrow><mn>2</mn></mrow></msup></msqrt><mo>=</mo><msqrt><mn>169</mn></msqrt><mo>=</mo><mn>13</mn></mstyle></mrow></math></span> для <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>−5</mn><mo>;</mo><mn>12</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>.</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 250 230" role="img" aria-label="Вектор AB на клетчатом поле: 3 клетки вправо и 4 вверх">
+        <defs><marker id="n2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ha" d="M0 1 L10 5 L0 9 Z"></path></marker></defs>
+        <path class="g" d="M10 0 V230"></path><path class="g" d="M40 0 V230"></path><path class="g" d="M70 0 V230"></path><path class="g" d="M100 0 V230"></path><path class="g" d="M130 0 V230"></path><path class="g" d="M160 0 V230"></path><path class="g" d="M190 0 V230"></path><path class="g" d="M220 0 V230"></path><path class="g" d="M250 0 V230"></path><path class="g" d="M0 20 H250"></path><path class="g" d="M0 50 H250"></path><path class="g" d="M0 80 H250"></path><path class="g" d="M0 110 H250"></path><path class="g" d="M0 140 H250"></path><path class="g" d="M0 170 H250"></path><path class="g" d="M0 200 H250"></path><path class="g" d="M0 230 H250"></path><path class="ax" d="M0 200 H250"></path><path class="ax" d="M40 0 V230"></path>
+        <path class="d" d="M70 170 H160 V50"></path>
+        <path class="a" d="M70 170 L160 50" marker-end="url(#n2a)"></path>
+        <circle class="pt" cx="70" cy="170" r="3"></circle>
+        <text x="52" y="174">A</text><text x="166" y="52">B</text>
+        <text class="mk up" x="111.0" y="186">3</text><text class="mk up" x="166" y="114">4</text>
+        <text class="nm" x="29" y="214">0</text><text class="nm" x="67" y="214">1</text><text class="nm" x="29" y="174">1</text>
+        <text x="235.0" y="194">x</text><text x="46" y="12">y</text>
+      </svg>
+      <figcaption>A(1; 1), B(4; 5). Вектор AB = (4 − 1; 5 − 1) = (3; 4), его длина √(3² + 4²) = 5.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Сложение, вычитание, умножение на число</h3>
+  <div class="row">
+    <div>
+      <p>Все действия выполняются <b>покоординатно</b>: отдельно с x, отдельно с y.</p>
+      <div class="eq"><div class="r"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>;</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mstyle></mrow></math></span><small>сумма</small></div><div class="r"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>−</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>;</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mstyle></mrow></math></span><small>разность</small></div><div class="r"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>k</mi><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mi>k</mi><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>;</mo><mi>k</mi><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mstyle></mrow></math></span><small>умножение на число k</small></div></div>
+      <p><span class="tag">№ 3–18</span> Порядок всегда один: сначала координаты итогового вектора, потом его длина.</p>
+      <p>Пример: <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>5</mn><mo>;</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>, <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>. Найдём длину <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover></mstyle></mrow></math></span>.</p>
+      <div class="eq"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>+</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>12</mn><mo>;</mo><mn>5</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span><span class="x hl"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>2</mn><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>=</mo><msqrt><mn>144</mn><mo>+</mo><mn>25</mn></msqrt><mo>=</mo><mn>13</mn></mstyle></mrow></math></span></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 280 170" role="img" aria-label="Правило треугольника: вектор b отложен от конца вектора a, сумма идёт из начала a в конец b">
+        <defs><marker id="n2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ha" d="M0 1 L10 5 L0 9 Z"></path></marker><marker id="n2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hm" d="M0 1 L10 5 L0 9 Z"></path></marker></defs>
+        <path class="a" d="M30 140 L140 50" marker-end="url(#n2b)"></path>
+        <path class="a" d="M140 50 L250 110" marker-end="url(#n2b)"></path>
+        <path class="m" d="M30 140 L250 110" marker-end="url(#n2c)"></path>
+        <text x="66" y="84">a</text><text x="200" y="66">b</text><text class="mk" x="128" y="148">a + b</text>
+      </svg>
+      <figcaption>Правило треугольника: второй вектор откладывают от конца первого. В координатах это просто сложение чисел.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Векторы на клетчатом поле</h3>
+  <ul class="facts">
+    <li><span class="tag">№ 19–28</span> Найдите на рисунке начало и конец каждого вектора (они в узлах сетки). Координаты = <b>конец − начало</b>. Удобно считать клетки: сколько вправо (+) или влево (−), сколько вверх (+) или вниз (−).</li>
+    <li>Смотрите на <b>стрелку</b>: вектор идёт к ней. Если перепутать начало и конец, знаки обеих координат поменяются.</li>
+    <li>Положение вектора на поле не важно, важно только смещение. Оси нужны лишь чтобы понять масштаб: одна клетка = 1.</li>
+  </ul>
+
+  <h3>Пифагоровы тройки</h3>
+  <p>Ответы в этом номере почти всегда целые. Знакомые тройки ускоряют счёт:</p>
+  <div class="tbl"><table>
+    <tr><th>Катеты</th><td>3, 4</td><td>5, 12</td><td>8, 15</td><td>7, 24</td><td>20, 21</td><td>9, 40</td></tr>
+    <tr><th>Длина</th><td>5</td><td>13</td><td>17</td><td>25</td><td>29</td><td>41</td></tr>
+  </table></div>
+  <p>Кратные тройки тоже работают: (6; 8) → 10, (9; 12) → 15, (15; 20) → 25, (10; 24) → 26. Знак координаты на длину не влияет: (−6; 8) → 10.</p>
+  <div class="note"><b>Дробные коэффициенты.</b> Например 1,1a − 0,6b: считайте координаты аккуратно в десятичных дробях. Ответ может быть дробным, например 2,9.</div>
+</section>
+
+<!-- §2 -->
+<section id="vdot">
+  <div class="sec-head"><span class="sec-num">§2</span><h2>Скалярное произведение</h2></div>
+  <div class="row">
+    <div>
+      <p>Скалярное произведение двух векторов — это <b>число</b>, а не вектор. Две формулы, выбирайте по тому, что дано.</p>
+      <h3>Даны длины и угол</h3>
+      <div class="eq"><div class="r"><span class="x hl"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>⋅</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>⋅</mo><mi>cos</mi><mo>⁡</mo><mspace width="0.2em"></mspace><mi>φ</mi></mstyle></mrow></math></span><small>φ — угол между векторами</small></div></div>
+      <p><span class="tag">№ 29–32</span> Пример: <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>=</mo><mn>4</mn></mstyle></mrow></math></span>, <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>=</mo><mn>6</mn></mstyle></mrow></math></span>, φ = 120°.</p>
+      <div class="eq"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>6</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>12</mn></mstyle></mrow></math></span></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 280 170" role="img" aria-label="Угол φ между векторами a и b, отложенными от одной точки O">
+        <defs><marker id="n2d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ha" d="M0 1 L10 5 L0 9 Z"></path></marker></defs>
+        <path class="a" d="M40 140 L250 140" marker-end="url(#n2d)"></path>
+        <path class="a" d="M40 140 L150 30" marker-end="url(#n2d)"></path>
+        <path class="m" d="M90 140 A50 50 0 0 0 75.4 104.6"></path>
+        <circle class="pt" cx="40" cy="140" r="3"></circle>
+        <text x="24" y="158">O</text><text x="236" y="160">b</text><text x="124" y="40">a</text><text class="mk" x="96" y="124">φ</text>
+      </svg>
+      <figcaption>Угол между векторами меряют, когда они отложены от одной точки. От 0° до 180°.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Косинусы табличных углов</h3>
+  <div class="tbl"><table class="trig">
+    <tr><th>φ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>120°</th><th>135°</th><th>150°</th><th>180°</th></tr>
+    <tr><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>cos</mi><mo>⁡</mo><mspace width="0.2em"></mspace><mi>φ</mi></mstyle></mrow></math></span></td><td>1</td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></td><td>0</td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></td><td>−1</td></tr>
+  </table></div>
+  <p>Если длина дана с корнем, например 2√3, а угол 30°, корни сократятся: 2√3 · 7 · √3/2 = 21.</p>
+
+  <h3>Даны координаты</h3>
+  <div class="eq"><div class="r"><span class="x hl"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>+</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle></mrow></math></span><small>произведение x-ов плюс произведение y-ов</small></div></div>
+  <p><span class="tag">№ 33–42</span> Если нужно значение выражения вроде <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">)</mo><mo>⋅</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover></mstyle></mrow></math></span>, сначала найдите координаты векторов в скобках, потом перемножайте.</p>
+  <p>Пример: <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>3</mn><mo>;</mo><mn>−2</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>, <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>, <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>. Найдём <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>−</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">)</mo><mo>⋅</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover></mstyle></mrow></math></span>.</p>
+  <div class="eq"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>−</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mn>−1</mn><mo>;</mo><mn>−7</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span><span class="x hl"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>−</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">)</mo><mo>⋅</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mn>−1</mn><mo stretchy="false">)</mo><mo>⋅</mo><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mn>−7</mn><mo stretchy="false">)</mo><mo>⋅</mo><mn>1</mn><mo>=</mo><mo>−</mo><mn>9</mn></mstyle></mrow></math></span></div>
+  <p><span class="tag">№ 43–54</span> На клетчатом поле: сначала координаты по клеткам (конец − начало, см. §1), затем формула выше.</p>
+
+  <h3>Свойства</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Перпендикулярность</h3>
+      <p><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mn>0</mn></mstyle></mrow></math></span> ⇔ векторы перпендикулярны (угол 90°).</p>
+    </div>
+    <div class="card">
+      <h3>Скалярный квадрат</h3>
+      <p><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>=</mo><msup><mrow><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msup></mstyle></mrow></math></span></p>
+    </div>
+    <div class="card">
+      <h3>Раскрытие скобок</h3>
+      <p><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">)</mo><mo>⋅</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover><mo>=</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover><mo>+</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>c</mi></mrow><mo>→</mo></mover></mstyle></mrow></math></span>, число выносится: <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi>k</mi><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false">)</mo><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mi>k</mi><mo stretchy="false">(</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">)</mo></mstyle></mrow></math></span>.</p>
+    </div>
+    <div class="card">
+      <h3>Знак</h3>
+      <p>Больше нуля — угол острый, меньше нуля — тупой, ноль — прямой.</p>
+    </div>
+  </div>
+</section>
+
+<!-- §3 -->
+<section id="vcos">
+  <div class="sec-head"><span class="sec-num">§3</span><h2>Косинус угла между векторами</h2></div>
+  <p>Выражаем косинус из определения скалярного произведения и подставляем координаты.</p>
+  <div class="eq"><div class="r"><span class="x hl"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>cos</mi><mo>⁡</mo><mspace width="0.2em"></mspace><mi>φ</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>⋅</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover></mrow><mrow><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mo>⋅</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>+</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow><mrow><msqrt><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>y</mi><mn>1</mn><mn>2</mn></msubsup></msqrt><mo>⋅</mo><msqrt><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>y</mi><mn>2</mn><mn>2</mn></msubsup></msqrt></mrow></mfrac></mstyle></mrow></math></span><small>числитель — скалярное произведение, знаменатель — произведение длин</small></div></div>
+  <p><span class="tag">№ 55–58</span> Пример: <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>3</mn><mo>;</mo><mn>4</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>, <span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo stretchy="false">(</mo><mn>4</mn><mo>;</mo><mn>3</mn><mo stretchy="false">)</mo></mstyle></mrow></math></span>.</p>
+  <div class="eq"><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>cos</mi><mo>⁡</mo><mspace width="0.2em"></mspace><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mo>⋅</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>3</mn></mrow><mrow><mn>5</mn><mo>⋅</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>24</mn></mrow><mrow><mn>25</mn></mrow></mfrac><mo>=</mo><mn>0,96</mn></mstyle></mrow></math></span></div>
+  <p><span class="tag">№ 59–62</span> На клетчатом поле: координаты обоих векторов по клеткам, потом та же формула.</p>
+  <div class="tbl"><table>
+    <tr><th>Косинус</th><th>Угол</th><th>Когда так бывает</th></tr>
+    <tr><td>1</td><td>0°</td><td>векторы сонаправлены, координаты пропорциональны с k &gt; 0</td></tr>
+    <tr><td>от 0 до 1</td><td>острый</td><td>скалярное произведение положительно</td></tr>
+    <tr><td>0</td><td>90°</td><td><span class="x"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>+</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn></mstyle></mrow></math></span></td></tr>
+    <tr><td>от −1 до 0</td><td>тупой</td><td>скалярное произведение отрицательно</td></tr>
+    <tr><td>−1</td><td>180°</td><td>векторы противоположно направлены, k &lt; 0</td></tr>
+  </table></div>
+  <div class="note"><b>Проверка.</b> Косинус всегда от −1 до 1. Если получилось больше 1 по модулю, ошибка в длинах или в знаках.</div>
+</section>
+
+<!-- §4 -->
+<section id="answer">
+  <div class="sec-head"><span class="sec-num">§4</span><h2>Ответ и типичные ошибки</h2></div>
+  <ul class="facts">
+    <li>Ответ — <b>целое число или конечная десятичная дробь</b>, дробная часть через запятую (−0,28). Минус пишется.</li>
+    <li>Если в длине остался корень (√97), скорее всего ошибка в координатах: пересчитайте.</li>
+  </ul>
+  <div class="note"><b>Конец минус начало.</b> Не наоборот. Иначе меняются знаки, а скалярное произведение и косинус — тоже.</div>
+  <div class="note"><b>Знак при умножении.</b> В 2a − 3b минус относится к обеим координатам вектора 3b.</div>
+  <div class="note"><b>Квадрат отрицательного числа.</b> (−5)² = 25, а не −25.</div>
+  <div class="note"><b>Длина суммы ≠ сумма длин.</b> |a + b| считают через координаты вектора a + b, а не как |a| + |b|.</div>
+  <div class="note"><b>Что спрашивают.</b> Длину, скалярное произведение или косинус — перечитайте вопрос до последнего слова.</div>
+  <footer>Номера задач указаны по задачнику Е. А. Ширяевой «ЕГЭпроф 2027, задание №02 (тренажёр)».</footer>
+</section>
+
+  </main>
+</div>
+
+<script>
+/* Режим для сайта: theory.html?only=<id раздела> показывает только этот раздел */
+(function(){var o=new URLSearchParams(location.search).get('only');if(!o)return;
+var s=document.getElementById(o);if(!s)return;
+var st=document.createElement('style');st.textContent='.top,nav.toc{display:none!important}.wrap{grid-template-columns:minmax(0,1fr)!important;padding-top:20px!important}';
+document.head.appendChild(st);
+document.querySelectorAll('main > section').forEach(function(x){if(x!==s)x.style.display='none';});})();
+</script>
+</body></html>
